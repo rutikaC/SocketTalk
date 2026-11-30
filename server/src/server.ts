@@ -66,15 +66,13 @@ const startServer = async () => {
     try {
         await connectDB();
 
-        httpServer.listen(port, () => {
-            console.log(`Server is running on port ${port}`);
-        });
+        httpServer.listen(port, "0.0.0.0", () => {
+    console.log(`Server runing on port ${port}`);
+});
     } catch (error) {
         console.error("Server startup failed:", error);
     }
 };
 
-httpServer.listen(port, "0.0.0.0", () => {
-    console.log(`Server runing on port ${port}`);
-})
+
 startServer();
