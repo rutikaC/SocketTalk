@@ -7,7 +7,7 @@ import { saveMessage } from "./services/messageServices.js";
 import cors from "cors"
 
 const app = express();
-const port = 5000;
+const port = Number(process.env.PORT) || 5000;
 
 app.use(cors({
     origin: "http://localhost:5173"
@@ -74,4 +74,7 @@ const startServer = async () => {
     }
 };
 
+httpServer.listen(port, "0.0.0.0", () => {
+    console.log(`Server runing on port ${port}`);
+})
 startServer();
