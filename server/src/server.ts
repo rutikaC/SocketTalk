@@ -11,7 +11,7 @@ const port = Number(process.env.PORT) || 5000;
 
 const allowedOrigins = [
   "http://localhost:5173",
-  "https://your-actual-vercel-domain.vercel.app"
+  "https://socket-talk.vercel.app"
 ];
 
 app.use(cors({
