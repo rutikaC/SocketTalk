@@ -1,4 +1,6 @@
 export type Message = {
-    sender: string;
+    id: number;
+    sender_id: string;
     text: string;
+    created_at: string;
 }
