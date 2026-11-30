@@ -22,6 +22,10 @@ const io = new Server(httpServer, {
     }
 });
 
+app.get("/", (req, res) => {
+    res.send("SocketTalk backend is running!");
+});
+
 app.get("/api/messages", async(req, res) => {
     try {
         const result = await pool.query(
