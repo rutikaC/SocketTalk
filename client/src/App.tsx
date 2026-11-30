@@ -74,7 +74,7 @@ function App() {
 
       <MessageList 
       message={messages}
-       currentUserId={socket.id ?? ""} />
+       currentUserId={currentUserId} />
 
       <MessageInput onSendMessage={handleSendMessage} />
     </div>

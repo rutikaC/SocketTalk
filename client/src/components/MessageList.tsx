@@ -47,7 +47,7 @@ const MessageList = ({ message, currentUserId }: MessageListProps) => {
                                         {isOwnMessage ? "You" : "Friend"}
                                     </p>
 
-                                    <p className="break-words whitespace-pre-wrap text-sm leading-relaxed sm:text-base">
+                                    <p className="wrap-break-word whitespace-pre-wrap text-sm leading-relaxed sm:text-base">
                                         {msg.text}
                                     </p>
                                 </div>
