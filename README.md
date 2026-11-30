@@ -1,21 +1,24 @@
 # SocketTalk 💬
 
-SocketTalk is a real-time messaging application built to explore and understand WebSocket communication using Socket.IO. It allows users to exchange messages instantly through a clean and responsive chat interface.
+SocketTalk is a real-time chat application built to explore and understand WebSocket communication using Socket.IO.
+
+The application allows users to exchange messages instantly, while PostgreSQL stores messages so that previous conversations remain available when the application is reopened.
 
 ## 🚀 Features
 
 - Real-time messaging using Socket.IO
-- Instant message broadcasting between connected clients
+- Persistent message storage using PostgreSQL
+- Fetch previously stored messages when the application loads
+- Live connection status
 - Responsive chat interface
-- Separate UI components for chat header, message list, and message input
-- Live connection status indicator
-- TypeScript for type safety
+- TypeScript on both frontend and backend
 
 ## 🛠️ Tech Stack
 
 **Frontend**
-- React.js
+- React
 - TypeScript
+- Vite
 - Tailwind CSS
 - Socket.IO Client
 
@@ -25,20 +28,31 @@ SocketTalk is a real-time messaging application built to explore and understand 
 - TypeScript
 - Socket.IO
 
+**Database**
+- PostgreSQL
+
 ## 📁 Project Structure
 
 ```text
 SocketTalk/
-├── client/
-│   └── src/
-│       ├── components/
-│       ├── socket/
-│       ├── types/
-│       └── App.tsx
 │
-└── server/
-    └── src/
-        └── server.ts
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── socket/
+│   │   ├── types/
+│   │   └── App.tsx
+│   └── package.json
+│
+├── server/
+│   ├── src/
+│   │   ├── config/
+│   │   ├── services/
+│   │   └── server.ts
+│   ├── .env
+│   └── package.json
+│
+└── README.md
 ```
 
 ## ⚙️ Getting Started
@@ -47,18 +61,63 @@ SocketTalk/
 
 ```bash
 git clone https://github.com/rutikaC/socketTalk.git
+
 cd socketTalk
 ```
 
-### 2. Start the backend
+### 2. Setup the backend
 
 ```bash
 cd server
 npm install
+```
+
+Create a `.env` file inside the `server` directory:
+
+```env
+PORT=5000
+
+DB_HOST=localhost
+DB_PORT=5432
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+DB_NAME=socket_talk_db
+```
+
+### 3. Create the PostgreSQL database
+
+Create a database named:
+
+```sql
+CREATE DATABASE socket_talk_db;
+```
+
+Create the messages table:
+
+```sql
+CREATE TABLE public.messages (
+    id SERIAL PRIMARY KEY,
+    sender_id VARCHAR(100) NOT NULL,
+    text TEXT NOT NULL,
+    created_at TIMESTAMPTZ DEFAULT NOW()
+);
+```
+
+Make sure the database user configured in `.env` has the required table and sequence permissions.
+
+### 4. Start the backend
+
+```bash
 npm run dev
 ```
 
-### 3. Start the frontend
+The backend runs at:
+
+```text
+http://localhost:5000
+```
+
+### 5. Setup the frontend
 
 Open another terminal:
 
@@ -68,16 +127,43 @@ npm install
 npm run dev
 ```
 
-Open the frontend URL provided by Vite, usually:
+The frontend runs at:
 
 ```text
 http://localhost:5173
 ```
 
+## 🔄 How It Works
+
+1. The React frontend connects to the backend using Socket.IO.
+2. When a user sends a message, the frontend emits a `send-message` event.
+3. The backend receives the message and saves it in PostgreSQL.
+4. After saving, the backend broadcasts the message using `receive-message`.
+5. The frontend updates the chat interface in real time.
+6. When the application loads, it requests previous messages through the Express API.
+
+## 📡 API Endpoint
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/messages` | Fetch previously stored messages |
+
+## 🔌 Socket.IO Events
+
+| Event | Direction | Purpose |
+|---|---|---|
+| `send-message` | Client → Server | Send a new message |
+| `receive-message` | Server → Client | Receive a saved message |
+| `connect` | Socket.IO | Handle successful connection |
+| `disconnect` | Socket.IO | Handle disconnection |
+| `message-error` | Server → Client | Notify about a message-saving failure |
+
 ## 🎯 Project Goal
 
-The goal of SocketTalk is to understand real-time, bidirectional communication between clients and servers, explore Socket.IO events, and build a practical chat application using the MERN ecosystem.
+The main goal of SocketTalk is to gain practical experience with real-time communication, Socket.IO events, backend integration, and persistent database storage.
 
-## 👩‍💻 Author
+This is a learning project focused on understanding how real-time messaging works in a full-stack application.
 
-Rutika Chavhan
+---
+
+**Built with ❤️ while learning Socket.IO and full-stack development.**
